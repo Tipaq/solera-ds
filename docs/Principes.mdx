@@ -95,7 +95,9 @@ ressemblent :
   réservé aux `menuitem`, et un bouton ordinaire posé dedans devient cliquable à la
   souris seulement.
 - `ContextMenu` pour le clic droit et l'appui long. `Menu` se place sous un déclencheur
-  et ignore l'appui long.
+  et ignore l'appui long. Quand le clic droit d'une ligne doit ouvrir le `⋯` qu'elle
+  porte déjà, c'est le `Menu` qu'on ouvre, par `open` et `onOpenChange`, plutôt qu'un
+  second menu aux entrées recopiées.
 - `Tooltip` n'est jamais un intitulé : une infobulle n'existe pas au doigt.
 - `Tooltip` s'ouvre au survol et au focus clavier, jamais au focus qu'un dialogue ou un
   menu pose après un clic : elle suit la dernière saisie, clavier ou pointeur. Inutile de détourner le focus
