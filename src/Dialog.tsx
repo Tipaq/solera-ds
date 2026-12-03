@@ -193,7 +193,9 @@ function DialogHeader({
 }) {
   return (
     <div className="flex shrink-0 items-start gap-2 border-b border-line px-5 py-4">
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      {/* À la hauteur de la croix : un titre d'une ligne se centre sur elle, un titre plus
+          long part du haut avec elle. */}
+      <div className="flex min-h-11 min-w-0 flex-1 flex-col justify-center gap-1">
         {eyebrow ? <p className="text-xs font-medium text-ink-faint">{eyebrow}</p> : null}
         <RadixDialog.Title className="break-words text-heading font-semibold">{title}</RadixDialog.Title>
         {description ? (
