@@ -1,5 +1,6 @@
 export { cx } from './cx'
-export { Button, IconButton } from './Button'
+export { Button, IconButton, buttonClass, iconButtonClass } from './Button'
+export type { ButtonSize, ButtonVariant, IconButtonSize, IconButtonVariant } from './Button'
 export { Card, CardHeader, CardBody } from './Card'
 export { CheckCards, ChoiceCards, type CardChoice } from './ChoiceCards'
 export { ChoiceList, type Choice } from './ChoiceList'
