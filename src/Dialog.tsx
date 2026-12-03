@@ -210,10 +210,16 @@ function DialogHeader({
   )
 }
 
-/** La zone qui défile, entre l'en-tête et les boutons. L'écart entre ses blocs, `gap-*`, est à l'appelant. */
+/**
+ * La zone qui défile, entre l'en-tête et les boutons. L'écart entre ses blocs, `gap-*`, est à l'appelant.
+ *
+ * Ses enfants ne rétrécissent jamais (`*:shrink-0`) : c'est la zone qui défile, pas eux
+ * qui s'écrasent. Sans ça, un enfant en `overflow-hidden` — un `<details>`, une carte —
+ * tombe à une hauteur nulle dès que le contenu dépasse.
+ */
 export function DialogBody({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cx('flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5', className)}>
+    <div className={cx('flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5 *:shrink-0', className)}>
       {children}
     </div>
   )
