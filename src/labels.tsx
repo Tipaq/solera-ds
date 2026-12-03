@@ -22,7 +22,7 @@ export interface UiLabels {
   cancel: string
   /** Déclencheur d'un `Select` dont aucune option n'est choisie. */
   selectPlaceholder: string
-  /** Fermeture d'une bande de retour (`PanelNotice`). */
+  /** Fermeture d'une bande de retour (`PanelNotice`) et d'un `Dialog`. */
   close: string
   /** Navigation d'un `MonthGrid`. */
   previousMonth: string

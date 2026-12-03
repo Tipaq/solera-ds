@@ -4,9 +4,17 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Dialogue
 
-Un gabarit n'est pas une primitive : c'est une chaîne de classes à recopier, parce que
-l'abstraire coûterait plus qu'il ne rendrait. Il se montre donc en texte — c'est la seule
-façon de le comparer à ce qu'on vient d'écrire.
+Ce gabarit a longtemps été une chaîne de classes à recopier, au motif que l'abstraire
+coûterait plus qu'il ne rendrait. Recopié dans vingt-quatre fichiers, il avait dérivé :
+cinq largeurs, trois tailles de titre, une croix tantôt grisée pendant l'envoi, tantôt
+non. Il est devenu une primitive, **`Dialog`** : la coque, l'en-tête et la fermeture y
+sont posés, et seuls la largeur et le corps restent à l'appelant. Les classes qui suivent
+sont celles qu'il pose ; elles restent écrites ici pour qu'on lise la règle sans ouvrir
+le code.
+
+**`Modal`** est la coque nue — le voile, le portail, le titre — sans géométrie. Elle ne
+sert qu'aux trois dérogations du bas de cette page : une fenêtre ordinaire qui la
+prendrait pour éviter `Dialog` réintroduirait la dérive.
 
 ## Le voile
 
@@ -46,7 +54,7 @@ Feuille en bas au doigt, boîte centrée au large :
 surface fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col
 rounded-t-xl border border-line shadow-pop
 sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2
-sm:w-[min(640px,calc(100vw-2rem))]
+sm:w-[min(640px,calc(100vw-2rem))] overflow-hidden
 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl
 ```
 
@@ -59,21 +67,43 @@ aucune intention : elles ont été posées une par une.
 ## L'en-tête
 
 ```
-flex items-center justify-between border-b border-line px-5 py-4
+flex items-start gap-2 border-b border-line px-5 py-4
 ```
 
-Titre en `text-heading font-semibold`. Le même partout, sinon deux dialogues ouverts l'un
-après l'autre ne se ressemblent pas.
+Titre en `text-heading font-semibold`, dans un bloc `min-h-11 justify-center` : centré sur
+la croix tant qu'il tient sur une ligne, en haut avec elle au-delà. Le même partout, sinon deux dialogues ouverts l'un
+après l'autre ne se ressemblent pas. Au-dessus, un `eyebrow` facultatif (un état, une
+catégorie) ; dessous, une `description` en `text-xs`, reliée à `aria-describedby` ; à
+droite, des `actions` en `IconButton` avant la croix.
 
 ## Les largeurs
 
-La largeur `sm:` est le **seul paramètre libre** de la coque.
+La largeur `sm:` est le **seul paramètre libre** de la coque — la prop `width`.
 
-| | |
-| --- | --- |
-| `560px` | Formulaire court |
-| `640px` | Par défaut |
-| `960px` – `1040px` | Dialogue qui montre du contenu |
+| | | |
+| --- | --- | --- |
+| `form` | `560px` | Formulaire court |
+| `default` | `640px` | Par défaut |
+| `content` | `960px` | Dialogue qui montre du contenu |
+| `wide` | `1040px` | Contenu à deux volets, liste et aperçu |
+
+## La hauteur
+
+`max-h-[90dvh]` par défaut : la boîte suit son contenu. `height="fill"` la fixe —
+`h-[90dvh]` au doigt, `min(80dvh, 760px)` au large — pour un contenu qui arrive après
+l'ouverture et ne doit pas faire sauter la boîte en arrivant.
+
+## Le corps
+
+`DialogBody` est la zone qui défile, en `p-5` ; l'écart entre ses blocs est à
+l'appelant. `DialogFooter` porte les boutons, à droite, l'action principale en dernier.
+Un dialogue qui est un formulaire les enveloppe tous deux dans son `<form>`.
+
+## Retenir pendant une action
+
+`dismissible={false}` pendant l'envoi : Échap, le voile et la croix ne ferment plus, et
+la croix se grise pour le dire. Un dialogue qu'on ferme au milieu d'une création ne dit
+pas si elle a eu lieu.
 
 ## Trois dérogations
 
