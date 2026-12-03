@@ -27,13 +27,26 @@ refaire.
 
 ## Chargement
 
-La zone **garde sa hauteur**, rien ne saute. Deux lignes qui pulsent, pas d'indicateur
-tournant en plein écran : ce qui va remplir cette place a déjà sa place, et la garder évite
-que la page saute quand la réponse arrive.
+La zone **garde sa hauteur**, rien ne saute. Pas d'indicateur tournant en plein écran : ce
+qui va remplir cette place a déjà sa place, et la garder évite que la page saute quand la
+réponse arrive.
+
+- `InlineLoading` : une ligne, l'indicateur et **ce qu'on attend** (« Lecture du
+  commit… »), à la taille d'`EmptyLine` qui la suivra peut-être. `PanelLoading` dans un
+  onglet du panneau, à la hauteur de `PanelEmpty`.
+- `Spinner` : l'indicateur seul, à la place de l'icône d'un bouton pendant son geste, ou
+  de celle d'une ligne qui travaille. Muet, sauf s'il est seul à dire l'attente : il porte
+  alors un `label`.
+- Un geste qui relit (↻) fait tourner **sa propre icône** plutôt que de la remplacer.
 
 ## Vide
 
-`EmptyState`, avec une description qui dit **quoi faire**. « Aucun élément » ne dit rien.
+Deux tailles, pas une de plus :
+
+- `EmptyState`, la grande : une page ou un onglet qui n'a **rien d'autre** à montrer. Une
+  description qui dit **quoi faire** — « Aucun élément » ne dit rien.
+- `EmptyLine`, la petite : une ligne grise dans une section qui garde sa place, et le geste
+  utile à côté. `PanelEmpty` dans un onglet du panneau.
 
 ## Mouvement
 

@@ -66,6 +66,11 @@ ressemblent :
 
 - `IconButton`, et non `Button icon=`, quand il n'y a pas de texte. Son `label` est
   obligatoire, et c'est le type qui l'impose.
+- `buttonClass()` (et `iconButtonClass()`) pour un lien qui a la forme d'un bouton —
+  un lien du routeur, un lien externe. Un `<button>` prend `Button`, pas la classe.
+- La taille de `Button` suit l'endroit : `md` dans un dialogue ou une page, `sm` dans
+  une barre, `tool` (la hauteur de `sm` en `text-xs`) dans la ligne d'outils d'un
+  panneau et sur une tuile, `row` (32 px, 44 au doigt) dans une ligne de panneau.
 - `Card`, et non un `div` bordé. Si c'en est une, c'est `Card`.
 - `Field`, et non un `input` nu : il câble l'intitulé, l'aide, l'erreur et
   l'`aria-describedby`.

@@ -1,4 +1,4 @@
-import { AlertTriangle, CircleAlert, CircleCheck, Info } from 'lucide-react'
+import { AlertTriangle, CircleAlert, CircleCheck, Info, Loader } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cx } from './cx'
 
@@ -57,6 +57,70 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
       ) : null}
       {action ? <div className="mt-1">{action}</div> : null}
     </div>
+  )
+}
+
+/**
+ * La petite taille de l'état vide : une ligne grise dans une section qui a sa place, et le
+ * geste utile à côté. Le conteneur donne la marge, comme pour le texte qu'elle remplace.
+ * La grande, `EmptyState`, est pour une page ou un onglet qui n'a rien d'autre à montrer.
+ */
+export function EmptyLine({
+  children,
+  action,
+  className,
+}: {
+  children: ReactNode
+  action?: ReactNode
+  className?: string
+}) {
+  return (
+    <div className={cx('flex flex-wrap items-center gap-x-3 gap-y-1', className)}>
+      <p className="min-w-0 text-sm text-ink-faint">{children}</p>
+      {action}
+    </div>
+  )
+}
+
+const SPINNER_TONES = {
+  inherit: undefined,
+  faint: 'text-ink-faint',
+  accent: 'text-accent',
+} as const
+
+/**
+ * L'indicateur qui tourne, seul : dans un bouton pendant son geste, ou à la place d'une
+ * icône de ligne. Muet sans `label` ; avec, il se nomme. À l'arrêt (`reduced-motion`),
+ * l'icône se lit encore comme une attente.
+ */
+export function Spinner({
+  size = 14,
+  tone = 'inherit',
+  label,
+}: {
+  size?: number
+  tone?: keyof typeof SPINNER_TONES
+  label?: string
+}) {
+  return (
+    <Loader
+      size={size}
+      className={cx('shrink-0 animate-spin', SPINNER_TONES[tone])}
+      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
+    />
+  )
+}
+
+/**
+ * Un chargement en ligne, à la place de ce qui va venir : l'indicateur et ce qu'on attend,
+ * à la taille d'`EmptyLine`, pour que la réponse — vide ou non — ne fasse rien sauter.
+ */
+export function InlineLoading({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <p role="status" className={cx('flex items-center gap-1.5 text-sm text-ink-faint', className)}>
+      <Spinner size={13} />
+      <span className="min-w-0">{children}</span>
+    </p>
   )
 }
 

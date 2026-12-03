@@ -1,5 +1,6 @@
 export { cx } from './cx'
-export { Button, IconButton } from './Button'
+export { Button, IconButton, buttonClass, iconButtonClass } from './Button'
+export type { ButtonSize, ButtonVariant, IconButtonSize, IconButtonVariant } from './Button'
 export { Card, CardHeader, CardBody } from './Card'
 export { Checkbox } from './Checkbox'
 export { CheckCards, ChoiceCards, type CardChoice } from './ChoiceCards'
@@ -25,6 +26,7 @@ export {
 export { MonthGrid, startOfDay } from './MonthGrid'
 export {
   PanelEmpty,
+  PanelLoading,
   PanelGroup,
   PanelNotice,
   PanelStatusIcon,
@@ -54,4 +56,4 @@ export { TimePicker, parseTime } from './TimePicker'
  */
 export { Tooltip, TooltipButton, TooltipProvider } from './Tooltip'
 export { useMediaQuery } from './use-media-query'
-export { Badge, Banner, EmptyState } from './feedback'
+export { Badge, Banner, EmptyLine, EmptyState, InlineLoading, Spinner } from './feedback'
