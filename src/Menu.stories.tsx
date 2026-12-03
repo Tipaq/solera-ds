@@ -93,3 +93,36 @@ export const SousMenus: Story = {
   name: 'Sous-menus et interrupteurs',
   render: () => <Reglages />,
 }
+
+/**
+ * L'ouverture tenue par l'appelant : le clic droit sur la ligne ouvre le menu de son
+ * `⋯`, sous le bouton. Le même menu, aux mêmes entrées, quelle que soit la main qui
+ * l'ouvre — un second menu au curseur en recopierait les entrées.
+ */
+function Ligne() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div
+      className="flex w-72 items-center justify-between rounded-md border border-line px-3 py-2 text-sm"
+      onContextMenu={(event) => {
+        event.preventDefault()
+        setOpen(true)
+      }}
+    >
+      <span>Clic droit sur la ligne</span>
+      <Menu open={open} onOpenChange={setOpen} trigger={<Button variant="ghost" size="sm">⋯</Button>}>
+        <MenuItem icon={<Pencil size={14} />} onSelect={() => undefined}>
+          Renommer
+        </MenuItem>
+        <MenuItem icon={<Trash2 size={14} />} tone="critical" onSelect={() => undefined}>
+          Supprimer
+        </MenuItem>
+      </Menu>
+    </div>
+  )
+}
+
+export const OuvertParLaLigne: Story = {
+  name: 'Ouvert par le clic droit de la ligne',
+  render: () => <Ligne />,
+}

@@ -12,11 +12,19 @@ interface MenuProps {
    * le composer le remet dans le champ pour qu'une phrase commencée se poursuive.
    */
   onCloseAutoFocus?: (event: Event) => void
+  /**
+   * L'ouverture tenue par l'appelant, quand autre chose que le déclencheur doit ouvrir
+   * le menu — le clic droit sur la ligne qui le porte, par exemple. Le menu s'ouvre
+   * alors sous son déclencheur, pas sous le curseur : c'est le même menu, aux mêmes
+   * entrées, quelle que soit la main qui l'ouvre. Omis, le menu tient son état seul.
+   */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
-export function Menu({ trigger, children, align = 'end', onCloseAutoFocus }: MenuProps) {
+export function Menu({ trigger, children, align = 'end', onCloseAutoFocus, open, onOpenChange }: MenuProps) {
   return (
-    <DropdownMenu.Root>
+    <DropdownMenu.Root open={open} onOpenChange={onOpenChange}>
       <DropdownMenu.Trigger asChild>{trigger}</DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
