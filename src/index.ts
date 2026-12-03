@@ -1,6 +1,7 @@
 export { cx } from './cx'
 export { Button, IconButton } from './Button'
 export { Card, CardHeader, CardBody } from './Card'
+export { Checkbox } from './Checkbox'
 export { CheckCards, ChoiceCards, type CardChoice } from './ChoiceCards'
 export { ChoiceList, type Choice } from './ChoiceList'
 export { ConfirmDialog } from './ConfirmDialog'
