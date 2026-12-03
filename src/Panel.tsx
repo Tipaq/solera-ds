@@ -2,6 +2,7 @@ import { ChevronLeft, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { IconButton } from './Button'
 import { cx } from './cx'
+import { EmptyLine, InlineLoading } from './feedback'
 import { useUiLabels } from './labels'
 
 /*
@@ -166,13 +167,19 @@ export function StackHeader({
 }
 
 /** L'état vide d'un onglet ou d'un groupe : une ligne, et le geste utile à côté. */
+const PANEL_LINE = 'min-h-11 px-3 py-1.5 md:min-h-9 pointer-coarse:min-h-11'
+
 export function PanelEmpty({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5 md:min-h-9 pointer-coarse:min-h-11">
-      <p className="text-sm text-ink-faint">{children}</p>
-      {action}
-    </div>
+    <EmptyLine action={action} className={PANEL_LINE}>
+      {children}
+    </EmptyLine>
   )
+}
+
+/** Le chargement d'un onglet ou d'un groupe, à la hauteur de `PanelEmpty` qui le suivra peut-être. */
+export function PanelLoading({ children }: { children: ReactNode }) {
+  return <InlineLoading className={PANEL_LINE}>{children}</InlineLoading>
 }
 
 const NOTICE_TONES = {
