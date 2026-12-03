@@ -6,6 +6,7 @@ import { cx } from './cx'
 import {
   PanelEmpty,
   PanelGroup,
+  PanelLoading,
   PanelNotice,
   PanelStatusIcon,
   PanelToolbar,
@@ -25,7 +26,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le cadre commun d'un onglet du panneau d'une conversation — Agent, Actions, Git, Terminaux, Recherche.\n\n- **`PanelToolbar`** : 48 px, filet dessous ; le titre court et son compte à gauche, les outils à droite à la hauteur de `Button size=\"sm\"`.\n- **`PanelGroup`** : petites capitales et compte.\n- **`panelRowClass`** : une ligne de 36 px, 44 au doigt ; l'icône de nature et son point d'état (`PanelStatusIcon`), le libellé, la méta grise à droite, un seul geste (`panelGestureClass`).\n- **`StackHeader`** : un détail s'ouvre **en pile**, à la place de la liste, avec « ‹ Onglet » pour revenir — jamais dans un second tiroir.\n- **`PanelEmpty`** : une ligne, et le geste utile à côté.\n- **`PanelNotice`** : le retour d'un geste ou une erreur, en bande fine sous la ligne d'outils, au même endroit dans tous les onglets.\n\nPas de cartes bordées : la couleur ne sert qu'aux points d'état.",
+          "Le cadre commun d'un onglet du panneau d'une conversation — Agent, Actions, Git, Terminaux, Recherche.\n\n- **`PanelToolbar`** : 48 px, filet dessous ; le titre court et son compte à gauche, les outils à droite à la hauteur de `Button size=\"sm\"`.\n- **`PanelGroup`** : petites capitales et compte.\n- **`panelRowClass`** : une ligne de 36 px, 44 au doigt ; l'icône de nature et son point d'état (`PanelStatusIcon`), le libellé, la méta grise à droite, un seul geste (`panelGestureClass`).\n- **`StackHeader`** : un détail s'ouvre **en pile**, à la place de la liste, avec « ‹ Onglet » pour revenir — jamais dans un second tiroir.\n- **`PanelEmpty`** : une ligne, et le geste utile à côté.\n- **`PanelLoading`** : le chargement, à la hauteur de `PanelEmpty`.\n- **`PanelNotice`** : le retour d'un geste ou une erreur, en bande fine sous la ligne d'outils, au même endroit dans tous les onglets.\n\nPas de cartes bordées : la couleur ne sert qu'aux points d'état.",
       },
     },
   },
@@ -106,6 +107,7 @@ function ActionsTab() {
         <PanelGroup title="À la demande" count={2} aside={<button type="button" className={panelGestureClass}>Tout voir</button>} />
         {ITEMS.slice(2).map((entry) => <Row key={entry.id} item={entry} onOpen={() => setOpen(entry.id)} />)}
         <PanelGroup title="Planifiées" count={0} />
+        <PanelLoading>Lecture du planning…</PanelLoading>
         <PanelEmpty action={<button type="button" className={panelGestureClass}><Plus size={13} /> Planifier</button>}>
           Rien de planifié.
         </PanelEmpty>

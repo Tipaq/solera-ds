@@ -24,6 +24,7 @@ export {
 export { MonthGrid, startOfDay } from './MonthGrid'
 export {
   PanelEmpty,
+  PanelLoading,
   PanelGroup,
   PanelNotice,
   PanelStatusIcon,
@@ -53,4 +54,4 @@ export { TimePicker, parseTime } from './TimePicker'
  */
 export { Tooltip, TooltipButton, TooltipProvider } from './Tooltip'
 export { useMediaQuery } from './use-media-query'
-export { Badge, Banner, EmptyState } from './feedback'
+export { Badge, Banner, EmptyLine, EmptyState, InlineLoading, Spinner } from './feedback'
