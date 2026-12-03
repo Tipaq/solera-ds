@@ -96,7 +96,8 @@ l'ouverture et ne doit pas faire sauter la boîte en arrivant.
 ## Le corps
 
 `DialogBody` est la zone qui défile, en `p-5` ; l'écart entre ses blocs est à
-l'appelant. `DialogFooter` porte les boutons, à droite, l'action principale en dernier.
+l'appelant. Ses enfants ne rétrécissent pas : quand le contenu dépasse, c'est le
+corps qui défile, aucun bloc ne s'écrase. `DialogFooter` porte les boutons, à droite, l'action principale en dernier.
 Un dialogue qui est un formulaire les enveloppe tous deux dans son `<form>`.
 
 ## Retenir pendant une action
