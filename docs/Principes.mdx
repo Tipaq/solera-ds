@@ -90,6 +90,9 @@ ressemblent :
 - `SwitchRow` pour ce qui s'allume, et seulement pour ça : un choix entre deux valeurs
   *nommées* — infléchir ou mettre en file — reste une `ChoiceList`, parce que chacune des
   deux mérite sa phrase.
+- `Checkbox`, et non un `input type="checkbox"` nu, pour ce qu'on coche avant de
+  valider — une portée, une sélection par lot, une option de dialogue. Ce qui prend
+  effet au clic est un `SwitchRow`.
 - `MenuSub` pour un réglage qu'on ouvre depuis un menu : sa valeur se lit sur l'entrée,
   et le sous-menu n'a besoin ni de titre ni de croix. Au doigt, où rien ne peut s'ouvrir
   à côté, c'est une pile de vues qu'il faut, chacune avec son retour.
