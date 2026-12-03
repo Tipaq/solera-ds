@@ -12,6 +12,11 @@ interface PopoverProps {
   side?: 'top' | 'bottom'
   align?: 'start' | 'end'
   onEscapeKeyDown?: (event: KeyboardEvent) => void
+  /**
+   * Radix donne le focus au premier élément focalisable du panneau : à intercepter pour
+   * le donner à ce qui s'y choisit. L'événement part du panneau, qu'on lit sur sa cible.
+   */
+  onOpenAutoFocus?: (event: Event) => void
   /** Radix ramène le focus au déclencheur : à intercepter pour l'envoyer ailleurs. */
   onCloseAutoFocus?: (event: Event) => void
   className?: string
@@ -35,6 +40,7 @@ export function Popover({
   side = 'top',
   align = 'start',
   onEscapeKeyDown,
+  onOpenAutoFocus,
   onCloseAutoFocus,
   className,
 }: PopoverProps) {
@@ -49,6 +55,7 @@ export function Popover({
           collisionPadding={12}
           aria-label={label}
           onEscapeKeyDown={onEscapeKeyDown}
+          onOpenAutoFocus={onOpenAutoFocus}
           onCloseAutoFocus={onCloseAutoFocus}
           className={cx(
             'z-50 flex flex-col overflow-hidden outline-none',

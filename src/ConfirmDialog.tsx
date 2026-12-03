@@ -1,7 +1,7 @@
-import * as Dialog from '@radix-ui/react-dialog'
 import type { ReactNode } from 'react'
 import { Button } from './Button'
 import { cx } from './cx'
+import { DialogClose, DialogDescription, Modal } from './Dialog'
 import { useUiLabels } from './labels'
 
 /**
@@ -33,36 +33,32 @@ export function ConfirmDialog({
 }) {
   const labels = useUiLabels()
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="scrim z-40" />
-        <Dialog.Content
-          className={cx(
-            'surface fixed top-1/2 left-1/2 z-50 w-[min(26rem,92vw)] -translate-x-1/2 -translate-y-1/2',
-            'flex flex-col gap-3 rounded-lg border border-line p-4 shadow-pop',
-          )}
-        >
-          <Dialog.Title className="text-heading font-semibold tracking-tight">
-            {title}
-          </Dialog.Title>
-          <Dialog.Description asChild>
-            <div className="flex flex-col gap-2 text-sm text-ink-soft">{children}</div>
-          </Dialog.Description>
+    <Modal
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title}
+      titleClassName="text-heading font-semibold tracking-tight"
+      className={cx(
+        'surface fixed top-1/2 left-1/2 z-50 w-[min(26rem,92vw)] -translate-x-1/2 -translate-y-1/2',
+        'flex flex-col gap-3 rounded-lg border border-line p-4 shadow-pop',
+      )}
+    >
+      <DialogDescription asChild>
+        <div className="flex flex-col gap-2 text-sm text-ink-soft">{children}</div>
+      </DialogDescription>
 
-          <div className="mt-1 flex justify-end gap-2">
-            <Dialog.Close asChild>
-              <Button variant="ghost">{labels.cancel}</Button>
-            </Dialog.Close>
-            <Button
-              variant={tone === 'critical' ? 'danger' : 'primary'}
-              disabled={busy}
-              onClick={onConfirm}
-            >
-              {confirmLabel}
-            </Button>
-          </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+      <div className="mt-1 flex justify-end gap-2">
+        <DialogClose asChild>
+          <Button variant="ghost">{labels.cancel}</Button>
+        </DialogClose>
+        <Button
+          variant={tone === 'critical' ? 'danger' : 'primary'}
+          disabled={busy}
+          onClick={onConfirm}
+        >
+          {confirmLabel}
+        </Button>
+      </div>
+    </Modal>
   )
 }
