@@ -107,6 +107,10 @@ ressemblent :
 - `Tooltip` s'ouvre au survol et au focus clavier, jamais au focus qu'un dialogue ou un
   menu pose après un clic : elle suit la dernière saisie, clavier ou pointeur. Inutile de détourner le focus
   initial d'un dialogue pour la faire taire.
+- `HoverCard` pour l'aperçu d'une chose citée (une carte, une session, une barre de frise) :
+  un bloc qu'on lit sans l'ouvrir, plus riche qu'une phrase de `Tooltip`. Il ne capte pas
+  le pointeur ; ce qui s'y ferait passe par l'ancre ou, au doigt, par un `Popover`.
+  `useHoverCard` porte le délai de survol, le même partout.
 - `cx`, et non `clsx` : il n'apporte rien de plus.
 
 ## Quand un `<button>` nu est légitime

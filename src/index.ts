@@ -10,6 +10,7 @@ export { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, Modal
 export { ContextMenu, ContextMenuItem, ContextMenuSeparator } from './ContextMenu'
 export { Field } from './Field'
 export { FoldLine } from './FoldLine'
+export { HoverCard, useHoverCard } from './HoverCard'
 export { UiLabelsProvider, useUiLabels, type UiLabels } from './labels'
 export {
   Menu,
